@@ -50,5 +50,5 @@ jobs:
         run: python lab.py
 
       - name: Run integration tests
-        working-directory: 04
+        working-directory: "04"
         run: pytest -v

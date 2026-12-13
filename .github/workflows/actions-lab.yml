@@ -46,7 +46,7 @@ jobs:
           python -m pip install flask pytest
 
       - name: Run second task
-        working-directory: 04
+        working-directory: "04"
         run: pytest -v
 
       - name: Skip demonstration

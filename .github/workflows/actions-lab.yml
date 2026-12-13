@@ -1,0 +1,54 @@
+name: GitHub Actions laboratory
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  first_job:
+    name: Prepare environment
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Print task
+        run: echo "First GitHub Actions job"
+
+  second_job:
+    name: Run integration scenario
+    runs-on: ubuntu-latest
+    needs: first_job
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install flask pytest
+
+      - name: Run second task
+        working-directory: example/testing/04 Інтеграційне тестування
+        run: pytest -v
+
+      - name: Skip demonstration
+        if: github.actor == 'never-existing-user'
+        run: echo "This step will be skipped"

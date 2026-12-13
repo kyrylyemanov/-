@@ -1,0 +1,56 @@
+name: Python integration application
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Name for the greeting"
+        required: false
+        default: "Executer"
+        type: string
+  schedule:
+    - cron: "17 18 * * 3"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test Flask integration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            example/testing/04 Інтеграційне тестування/requirements-dev.txt
+            example/testing/05 Автоматизація за допомогою GitHub Actions/requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r "example/testing/05 Автоматизація за допомогою GitHub Actions/requirements-dev.txt"
+
+      - name: Send greeting
+        if: github.event.inputs.name != 'Executer'
+        run: echo "Hello ${{ github.event.inputs.name }}"
+
+      - name: Run Python lab
+        working-directory: example/testing/05 Автоматизація за допомогою GitHub Actions
+        env:
+          PYTHONPATH: ../04 Інтеграційне тестування
+        run: python lab.py
+
+      - name: Run integration tests
+        working-directory: example/testing/04 Інтеграційне тестування
+        run: pytest -v

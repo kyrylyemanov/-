@@ -48,7 +48,7 @@ jobs:
       - name: Run Python lab
         working-directory: example/testing/05 Автоматизація за допомогою GitHub Actions
         env:
-          PYTHONPATH: ../04 Інтеграційне тестування
+          PYTHONPATH: ${{ github.workspace }}/example/testing/04 Інтеграційне тестування
         run: python lab.py
 
       - name: Run integration tests

@@ -1,8 +1,14 @@
 """A small program from the previous laboratory work."""
 
 from pathlib import Path
+import sys
 import tempfile
 import uuid
+
+INTEGRATION_TESTING_DIR = (
+    Path(__file__).resolve().parent.parent / "04 Інтеграційне тестування"
+)
+sys.path.insert(0, str(INTEGRATION_TESTING_DIR))
 
 from app import create_app
 

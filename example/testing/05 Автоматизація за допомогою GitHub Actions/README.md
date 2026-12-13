@@ -60,21 +60,22 @@ pytest -v
 5. запущено інтеграційні тести;
 6. перевірено друге завдання і пропущений крок із умовою.
 
-Результат запуску GitHub Actions потрібно зафіксувати після успішного виконання обох workflow. Попередні спроби завершились помилкою через неправильні шляхи до папки `04`; шляхи у workflow виправлено.
+Після виправлення шляхів останній запуск на GitHub пройшов успішно:
 
-Для звіту потрібно вставити скриншоти:
+- [Python integration application](https://github.com/kyrylyemanov/-/actions/runs/49146294620) — крок `lab.py` повернув HTTP `201`, усі **11 тестів пройшли**;
+- [ручний запуск із параметром `name=Kyrylo`](https://github.com/kyrylyemanov/-/actions/runs/49146447018) — виведено `Hello Kyrylo`, усі **11 тестів пройшли**;
+- [GitHub Actions laboratory](https://github.com/kyrylyemanov/-/actions/runs/49146294668) — обидва завдання пройшли, а крок `Skip demonstration` був пропущений за умовою.
+
+Для повного звіту додайте скриншоти:
 
 - вкладка Actions із двома workflow;
 - ручний запуск workflow і переданий параметр `name`;
-- успішне виконання завдань і кроків;
-- приклад пропущеного кроку через умову;
-- статус-бадж із вкладки Actions.
+- успішне виконання завдань і пропущений крок через умову.
 
-Статус-бадж основного workflow:
+Статус-баджі:
 
-[![Python integration application](../../../actions/workflows/python-integration.yml/badge.svg)](../../../actions/workflows/python-integration.yml)
-
-Після завантаження репозиторію на GitHub відносне посилання формує бадж поточного репозиторію.
+[![Python integration application](https://github.com/kyrylyemanov/-/actions/workflows/python-integration.yml/badge.svg)](https://github.com/kyrylyemanov/-/actions/workflows/python-integration.yml)
+[![GitHub Actions laboratory](https://github.com/kyrylyemanov/-/actions/workflows/actions-lab.yml/badge.svg)](https://github.com/kyrylyemanov/-/actions/workflows/actions-lab.yml)
 
 ---
 

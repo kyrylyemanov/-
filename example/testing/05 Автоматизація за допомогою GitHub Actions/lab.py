@@ -5,9 +5,8 @@ import sys
 import tempfile
 import uuid
 
-INTEGRATION_TESTING_DIR = (
-    Path(__file__).resolve().parent.parent / "04 Інтеграційне тестування"
-)
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+INTEGRATION_TESTING_DIR = REPOSITORY_ROOT / "04"
 sys.path.insert(0, str(INTEGRATION_TESTING_DIR))
 
 from app import create_app

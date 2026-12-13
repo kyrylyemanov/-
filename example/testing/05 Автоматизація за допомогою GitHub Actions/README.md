@@ -1,5 +1,8 @@
 # Автоматизація за допомогою GitHub Actions
 
+<img width="150" height="150" alt="изображение" src="https://github.com/user-attachments/assets/d3722374-fa30-446c-8e14-a2b8f7b0dcdd" />
+
+
 ## Звіт до роботи
 
 ### Тема
